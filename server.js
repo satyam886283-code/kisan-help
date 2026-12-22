@@ -46,8 +46,35 @@ app.get("/db-test", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
+// Create Farmers Table
+async function createFarmersTable() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS farmers (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        state VARCHAR(100),
+        district VARCHAR(100),
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      )
+    `);
 
-app.listen(PORT, () => {
-  console.log(`Kisan Help server running on port ${PORT}`);
-});
+    console.log("Farmers table created successfully");
+
+  } catch (error) {
+    console.error("Table creation error:", error.message);
+  }
+}
+
+// Start server after table setup
+async function startServer() {
+  await createFarmersTable();
+
+  const PORT = process.env.PORT || 3000;
+
+  app.listen(PORT, () => {
+    console.log(`Kisan Help server running on port ${PORT}`);
+  });
+}
+
+startServer();
