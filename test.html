@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisan Help API Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f8f2;
+      padding: 20px;
+    }
+
+    .box {
+      max-width: 400px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #168044;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #result {
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🌾 Kisan Help</h2>
+  <h3>किसान का डेटा सेव करें</h3>
+
+  <form id="farmerForm">
+    <input id="name" placeholder="किसान का नाम" required>
+    <input id="state" placeholder="राज्य" required>
+    <input id="district" placeholder="जिला" required>
+
+    <button type="submit">Save Farmer</button>
+  </form>
+
+  <p id="result"></p>
+</div>
+
+<script>
+const form = document.getElementById("farmerForm");
+const result = document.getElementById("result");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  result.textContent = "Saving...";
+
+  const farmer = {
+    name: document.getElementById("name").value,
+    state: document.getElementById("state").value,
+    district: document.getElementById("district").value
+  };
+
+  try {
+    const response = await fetch(
+      "https://kisan-help-pguy.onrender.com/farmers",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(farmer)
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Save failed");
+    }
+
+    result.textContent =
+      "✅ " + data.message + " | Farmer ID: " + data.farmer.id;
+
+    form.reset();
+
+  } catch (error) {
+    result.textContent = "❌ Error: " + error.message;
+  }
+});
+</script>
+
+</body>
+</html>
