@@ -53,13 +53,17 @@ button:hover {
   background: #10532c;
 }
 
+button:disabled {
+  opacity: 0.6;
+}
+
 nav button {
   background: #e5f3e9;
   color: #176b3a;
 }
 
 main {
-  max-width: 650px;
+  max-width: 750px;
   margin: 20px auto;
   padding: 15px;
 }
@@ -101,7 +105,7 @@ label {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .message {
@@ -112,10 +116,56 @@ label {
   overflow-wrap: anywhere;
 }
 
+.welcome {
+  background: #176b3a;
+  color: white;
+}
+
+.welcome h2 {
+  color: white;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.feature {
+  background: #edf6ef;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid #d8eadd;
+}
+
+.feature h3 {
+  color: #176b3a;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  font-size: 14px;
+}
+
+.info-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #e4ece5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
 footer {
   text-align: center;
   padding: 20px;
   color: #58705f;
+}
+
+@media(max-width: 450px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -131,144 +181,219 @@ footer {
   <button onclick="showPage('home')">Home</button>
   <button onclick="showPage('register')">Registration</button>
   <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('dashboard')">Dashboard</button>
   <button onclick="showPage('profile')">My Profile</button>
 </nav>
 
 <main>
 
-  <!-- HOME -->
-  <section id="home" class="page">
-    <div class="card">
-      <h2>🌱 किसान सहायता केंद्र</h2>
-      <p>
-        Kisan Help में आपका स्वागत है।
-        यहाँ किसान अपना अकाउंट बना सकते हैं
-        और अपनी जानकारी सुरक्षित तरीके से देख सकते हैं।
-      </p>
-      <button onclick="showPage('register')">
-        नया अकाउंट बनाएँ
+<!-- HOME -->
+<section id="home" class="page">
+
+  <div class="card">
+    <h2>🌱 किसान सहायता केंद्र</h2>
+
+    <p>
+      Kisan Help में आपका स्वागत है।
+      यहाँ किसान अपना अकाउंट बना सकते हैं
+      और अपनी जानकारी सुरक्षित तरीके से देख सकते हैं।
+    </p>
+
+    <button onclick="showPage('register')">
+      नया अकाउंट बनाएँ
+    </button>
+
+    <button onclick="showPage('login')">
+      Login करें
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>हमारी सुविधाएँ</h2>
+    <p>👨‍🌾 किसान Registration और Login</p>
+    <p>🪪 Farmer ID</p>
+    <p>👤 किसान Profile</p>
+    <p>📊 Farmer Dashboard</p>
+    <p>🔐 Password सुरक्षा</p>
+  </div>
+
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page hidden">
+
+  <div class="card">
+    <h2>👨‍🌾 किसान Registration</h2>
+
+    <form id="registerForm">
+
+      <label>किसान का नाम</label>
+      <input
+        type="text"
+        id="regName"
+        placeholder="अपना नाम लिखें"
+        required
+        maxlength="100"
+      >
+
+      <label>राज्य</label>
+      <input
+        type="text"
+        id="regState"
+        placeholder="अपना राज्य लिखें"
+        required
+      >
+
+      <label>जिला</label>
+      <input
+        type="text"
+        id="regDistrict"
+        placeholder="अपना जिला लिखें"
+        required
+      >
+
+      <label>Password</label>
+      <input
+        type="password"
+        id="regPassword"
+        placeholder="कम से कम 8 अक्षर"
+        required
+        minlength="8"
+        maxlength="128"
+      >
+
+      <button class="full" type="submit">
+        Register करें
       </button>
-      <button onclick="showPage('login')">
+
+    </form>
+
+    <div id="registerMessage" class="message hidden"></div>
+  </div>
+
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page hidden">
+
+  <div class="card">
+    <h2>🔐 Farmer Login</h2>
+
+    <form id="loginForm">
+
+      <label>Farmer ID</label>
+      <input
+        type="number"
+        id="loginId"
+        placeholder="अपना Farmer ID लिखें"
+        required
+        min="1"
+      >
+
+      <label>Password</label>
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="अपना Password लिखें"
+        required
+      >
+
+      <button class="full" type="submit">
         Login करें
       </button>
+
+    </form>
+
+    <div id="loginMessage" class="message hidden"></div>
+  </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page hidden">
+
+  <div class="card welcome">
+    <h2>🌾 किसान Dashboard</h2>
+    <p id="dashboardWelcome">आपका स्वागत है!</p>
+    <p>यहाँ से अपनी किसान सेवाएँ देख सकते हैं।</p>
+  </div>
+
+  <div class="card">
+    <h2>👨‍🌾 आपकी जानकारी</h2>
+
+    <div id="dashboardInfo">
+      <p>जानकारी लोड हो रही है...</p>
     </div>
 
-    <div class="card">
-      <h2>हमारी सुविधाएँ</h2>
-      <p>👨‍🌾 किसान Registration और Login</p>
-      <p>🪪 Farmer ID</p>
-      <p>👤 किसान Profile</p>
-      <p>🔐 Password सुरक्षा</p>
-    </div>
-  </section>
+    <button class="full" onclick="showPage('profile')">
+      पूरी Profile देखें
+    </button>
+  </div>
 
-  <!-- REGISTER -->
-  <section id="register" class="page hidden">
-    <div class="card">
-      <h2>👨‍🌾 किसान Registration</h2>
+  <div class="card">
+    <h2>🌱 किसान सेवाएँ</h2>
 
-      <form id="registerForm">
+    <div class="dashboard-grid">
 
-        <label>किसान का नाम</label>
-        <input
-          type="text"
-          id="regName"
-          placeholder="अपना नाम लिखें"
-          required
-          maxlength="100"
-        >
-
-        <label>राज्य</label>
-        <input
-          type="text"
-          id="regState"
-          placeholder="अपना राज्य लिखें"
-          required
-        >
-
-        <label>जिला</label>
-        <input
-          type="text"
-          id="regDistrict"
-          placeholder="अपना जिला लिखें"
-          required
-        >
-
-        <label>Password</label>
-        <input
-          type="password"
-          id="regPassword"
-          placeholder="कम से कम 8 अक्षर"
-          required
-          minlength="8"
-          maxlength="128"
-        >
-
-        <button class="full" type="submit">
-          Register करें
-        </button>
-
-      </form>
-
-      <div id="registerMessage" class="message hidden"></div>
-    </div>
-  </section>
-
-  <!-- LOGIN -->
-  <section id="login" class="page hidden">
-    <div class="card">
-      <h2>🔐 Farmer Login</h2>
-
-      <form id="loginForm">
-
-        <label>Farmer ID</label>
-        <input
-          type="number"
-          id="loginId"
-          placeholder="अपना Farmer ID लिखें"
-          required
-          min="1"
-        >
-
-        <label>Password</label>
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="अपना Password लिखें"
-          required
-        >
-
-        <button class="full" type="submit">
-          Login करें
-        </button>
-
-      </form>
-
-      <div id="loginMessage" class="message hidden"></div>
-    </div>
-  </section>
-
-  <!-- PROFILE -->
-  <section id="profile" class="page hidden">
-    <div class="card">
-      <h2>👤 किसान Profile</h2>
-
-      <div id="profileContent">
-        <p>अपनी Profile देखने के लिए पहले Login करें।</p>
-        <button onclick="showPage('login')">Login करें</button>
+      <div class="feature">
+        <h3>🌦️ मौसम</h3>
+        <p>अपने क्षेत्र के मौसम की जानकारी।</p>
+        <span>जल्द उपलब्ध होगा</span>
       </div>
 
-      <div id="profileMessage" class="message hidden"></div>
+      <div class="feature">
+        <h3>🏛️ सरकारी योजनाएँ</h3>
+        <p>किसानों के लिए सरकारी योजनाएँ।</p>
+        <span>जल्द उपलब्ध होगा</span>
+      </div>
 
-      <button
-        id="logoutButton"
-        class="full hidden"
-        onclick="logout()"
-      >
-        Logout करें
-      </button>
+      <div class="feature">
+        <h3>📈 मंडी भाव</h3>
+        <p>फसलों के बाजार भाव की जानकारी।</p>
+        <span>जल्द उपलब्ध होगा</span>
+      </div>
+
+      <div class="feature">
+        <h3>🌾 फसल सहायता</h3>
+        <p>फसल से जुड़ी उपयोगी जानकारी।</p>
+        <span>जल्द उपलब्ध होगा</span>
+      </div>
+
     </div>
-  </section>
+  </div>
+
+  <div class="card">
+    <h2>🔐 Account</h2>
+    <button class="full" onclick="logout()">Logout करें</button>
+  </div>
+
+  <div id="dashboardMessage" class="message hidden"></div>
+
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page hidden">
+
+  <div class="card">
+    <h2>👤 किसान Profile</h2>
+
+    <div id="profileContent">
+      <p>अपनी Profile देखने के लिए पहले Login करें।</p>
+      <button onclick="showPage('login')">Login करें</button>
+    </div>
+
+    <div id="profileMessage" class="message hidden"></div>
+
+    <button
+      id="logoutButton"
+      class="full hidden"
+      onclick="logout()"
+    >
+      Logout करें
+    </button>
+  </div>
+
+</section>
 
 </main>
 
@@ -283,6 +408,7 @@ const API_URL = "https://kisan-help-pguy.onrender.com";
 
 // PAGE CHANGE
 function showPage(pageName) {
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
   });
@@ -292,13 +418,44 @@ function showPage(pageName) {
   if (pageName === "profile") {
     loadProfile();
   }
+
+  if (pageName === "dashboard") {
+    loadDashboard();
+  }
 }
 
 // MESSAGE
 function showMessage(id, message) {
+
   const box = document.getElementById(id);
   box.textContent = message;
   box.classList.remove("hidden");
+
+}
+
+// GET FARMER DATA
+async function getFarmerData() {
+
+  const token = sessionStorage.getItem("kisanToken");
+
+  if (!token) {
+    throw new Error("पहले Login करें।");
+  }
+
+  const response = await fetch(API_URL + "/me", {
+    headers: {
+      "Authorization": "Bearer " + token
+    }
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "जानकारी नहीं मिली");
+  }
+
+  return result.farmer;
+
 }
 
 // REGISTER
@@ -308,6 +465,7 @@ document.getElementById("registerForm")
   event.preventDefault();
 
   const button = this.querySelector("button[type='submit']");
+
   button.disabled = true;
   button.textContent = "Register हो रहा है...";
 
@@ -348,10 +506,12 @@ document.getElementById("registerForm")
 
     setTimeout(() => {
       showPage("login");
+
       showMessage(
         "loginMessage",
         "आपकी Farmer ID भर दी गई है। अब Password डालकर Login करें।"
       );
+
     }, 2500);
 
   } catch(error) {
@@ -374,6 +534,7 @@ document.getElementById("loginForm")
   event.preventDefault();
 
   const button = this.querySelector("button[type='submit']");
+
   button.disabled = true;
   button.textContent = "Login हो रहा है...";
 
@@ -402,14 +563,7 @@ document.getElementById("loginForm")
 
     this.reset();
 
-    showMessage(
-      "loginMessage",
-      "Login सफल! स्वागत है " + result.farmer.name
-    );
-
-    setTimeout(() => {
-      showPage("profile");
-    }, 1000);
+    showPage("dashboard");
 
   } catch(error) {
 
@@ -424,39 +578,74 @@ document.getElementById("loginForm")
 
 });
 
+// DASHBOARD
+async function loadDashboard() {
+
+  const info = document.getElementById("dashboardInfo");
+  const welcome = document.getElementById("dashboardWelcome");
+
+  info.textContent = "जानकारी लोड हो रही है...";
+
+  try {
+
+    const farmer = await getFarmerData();
+
+    welcome.textContent = "स्वागत है, " + farmer.name + " जी!";
+
+    info.replaceChildren();
+
+    const details = [
+      ["Farmer ID", farmer.id],
+      ["किसान का नाम", farmer.name],
+      ["राज्य", farmer.state],
+      ["जिला", farmer.district]
+    ];
+
+    details.forEach(([label, value]) => {
+
+      const div = document.createElement("div");
+      div.className = "info-row";
+
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+
+      const span = document.createElement("span");
+      span.textContent = value || "-";
+
+      div.appendChild(strong);
+      div.appendChild(span);
+
+      info.appendChild(div);
+
+    });
+
+  } catch(error) {
+
+    info.textContent = error.message;
+
+    sessionStorage.removeItem("kisanToken");
+
+    const button = document.createElement("button");
+    button.textContent = "Login करें";
+    button.onclick = () => showPage("login");
+
+    info.appendChild(button);
+
+  }
+
+}
+
 // LOAD PROFILE
 async function loadProfile() {
 
-  const token = sessionStorage.getItem("kisanToken");
-
   const content = document.getElementById("profileContent");
   const logoutButton = document.getElementById("logoutButton");
-
-  if (!token) {
-    content.innerHTML =
-      '<p>पहले Login करें।</p>' +
-      '<button onclick="showPage(\'login\')">Login करें</button>';
-    logoutButton.classList.add("hidden");
-    return;
-  }
 
   content.textContent = "Profile लोड हो रही है...";
 
   try {
 
-    const response = await fetch(API_URL + "/me", {
-      headers: {
-        "Authorization": "Bearer " + token
-      }
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Profile नहीं मिली");
-    }
-
-    const farmer = result.farmer;
+    const farmer = await getFarmerData();
 
     content.replaceChildren();
 
@@ -468,9 +657,12 @@ async function loadProfile() {
     ];
 
     details.forEach(([label, value]) => {
+
       const p = document.createElement("p");
       p.textContent = label + ": " + (value || "-");
+
       content.appendChild(p);
+
     });
 
     logoutButton.classList.remove("hidden");
@@ -480,6 +672,13 @@ async function loadProfile() {
     sessionStorage.removeItem("kisanToken");
 
     content.textContent = error.message;
+
+    const button = document.createElement("button");
+    button.textContent = "Login करें";
+    button.onclick = () => showPage("login");
+
+    content.appendChild(button);
+
     logoutButton.classList.add("hidden");
 
   }
