@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kisan Help | किसान सहायता</title>
+<title>Kisan Help - किसान सहायता</title>
 
 <style>
 * {
@@ -13,236 +13,109 @@
   box-sizing: border-box;
 }
 
-:root {
-  --green: #16834b;
-  --dark: #123d2b;
-  --light: #f2f8f3;
-  --white: #ffffff;
-  --orange: #f5a623;
-}
-
 body {
   font-family: Arial, sans-serif;
-  background: var(--light);
-  color: #24372c;
+  background: #f3f8f3;
+  color: #183326;
 }
 
 header {
-  background: var(--dark);
+  background: #176b3a;
   color: white;
-  padding: 15px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  padding: 20px;
+  text-align: center;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.logo span {
-  color: #8be0a9;
+header h1 {
+  margin-bottom: 7px;
 }
 
 nav {
   display: flex;
-  gap: 8px;
+  justify-content: center;
   flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+}
+
+button {
+  background: #176b3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #10532c;
 }
 
 nav button {
-  background: transparent;
-  color: white;
-  border: 0;
-  padding: 9px;
-  cursor: pointer;
-  font-size: 14px;
+  background: #e5f3e9;
+  color: #176b3a;
 }
 
-nav button:hover {
-  color: #8be0a9;
-}
-
-.hero {
-  padding: 65px 7%;
-  background: linear-gradient(120deg, #145b37, #26945a);
-  color: white;
-}
-
-.hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin-bottom: 15px;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.7;
+main {
   max-width: 650px;
-}
-
-.hero button,
-.primary {
-  background: var(--orange);
-  border: none;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
-}
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: auto;
-  padding: 35px 0;
-}
-
-.section-title {
-  font-size: 25px;
-  margin-bottom: 20px;
-  color: var(--dark);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 17px;
+  margin: 20px auto;
+  padding: 15px;
 }
 
 .card {
   background: white;
-  border-radius: 13px;
-  padding: 21px;
-  box-shadow: 0 3px 12px #0000000c;
-  border: 1px solid #e4eee6;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px #00000012;
 }
 
-.card .emoji {
-  font-size: 32px;
-  margin-bottom: 12px;
+h2 {
+  color: #176b3a;
+  margin-bottom: 15px;
 }
 
-.card h3 {
-  margin-bottom: 9px;
-  color: var(--dark);
-}
-
-.card p {
+p {
   line-height: 1.6;
-  color: #65736a;
-  font-size: 14px;
+  margin-bottom: 10px;
 }
 
-.card button {
-  border: none;
-  background: #e5f4e9;
-  color: #176b3b;
-  padding: 10px 14px;
-  border-radius: 7px;
-  margin-top: 14px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.page {
-  display: none;
-  min-height: 65vh;
-}
-
-.page.active {
-  display: block;
-}
-
-.form-box {
-  background: white;
-  padding: 25px;
-  border-radius: 13px;
-  max-width: 520px;
-  margin: auto;
-  box-shadow: 0 3px 15px #00000010;
-}
-
-.form-box h2 {
-  margin-bottom: 20px;
-  color: var(--dark);
-}
-
-.form-box label {
-  display: block;
-  margin: 14px 0 7px;
-  font-weight: bold;
-}
-
-.form-box input,
-.form-box select,
-.form-box textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d6e1d8;
-  border-radius: 7px;
-  font-size: 15px;
-}
-
-.form-box button {
+input, select {
   width: 100%;
   padding: 13px;
-  background: var(--green);
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  margin-top: 18px;
+  margin: 8px 0 14px;
+  border: 1px solid #cbd9ce;
+  border-radius: 8px;
   font-size: 16px;
-  cursor: pointer;
+  background: white;
 }
 
-.notice {
-  background: #fff5d9;
-  border-left: 4px solid var(--orange);
-  padding: 15px;
-  border-radius: 6px;
-  margin: 15px 0;
-  line-height: 1.6;
+label {
+  font-weight: bold;
+}
+
+.full {
+  width: 100%;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: #edf5ee;
+  overflow-wrap: anywhere;
 }
 
 footer {
-  background: var(--dark);
-  color: white;
-  padding: 30px 5%;
   text-align: center;
-  line-height: 1.8;
-}
-
-footer p {
-  color: #cce1d2;
-  font-size: 14px;
-}
-
-@media(max-width:600px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  nav {
-    width: 100%;
-  }
-
-  nav button {
-    padding: 8px 5px;
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 45px 6%;
-  }
-
-  .container {
-    width: 92%;
-  }
+  padding: 20px;
+  color: #58705f;
 }
 </style>
 </head>
@@ -250,375 +123,414 @@ footer p {
 <body>
 
 <header>
-  <div class="logo">🌾 Kisan <span>Help</span></div>
-
-  <nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('dashboard')">Dashboard</button>
-    <button onclick="showPage('register')">Registration</button>
-    <button onclick="showPage('schemes')">योजनाएँ</button>
-    <button onclick="showPage('weather')">मौसम</button>
-    <button onclick="showPage('market')">मंडी भाव</button>
-  </nav>
+  <h1>🌾 Kisan Help</h1>
+  <p>किसानों की सहायता के लिए एक डिजिटल प्लेटफॉर्म</p>
 </header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('register')">Registration</button>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('profile')">My Profile</button>
+</nav>
 
 <main>
 
-<!-- HOME -->
-<section id="home" class="page active">
-  <div class="hero">
-    <h1>किसानों की सहायता,<br>अब एक ही जगह!</h1>
-    <p>
-      Kisan Help एक किसान सहायता प्लेटफॉर्म है।
-      यहाँ किसानों को खेती, मौसम, सरकारी योजनाओं
-      और मंडी से जुड़ी जानकारी पाने में मदद मिलेगी।
-    </p>
-    <button onclick="showPage('register')">
-      किसान Registration करें →
-    </button>
-  </div>
-
-  <div class="container">
-    <h2 class="section-title">हमारी मुख्य सुविधाएँ</h2>
-
-    <div class="grid">
-      <div class="card">
-        <div class="emoji">🌦️</div>
-        <h3>मौसम जानकारी</h3>
-        <p>खेती के लिए मौसम की जानकारी देखें।</p>
-        <button onclick="showPage('weather')">देखें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🏛️</div>
-        <h3>सरकारी योजनाएँ</h3>
-        <p>किसानों के लिए सरकारी योजनाओं की जानकारी।</p>
-        <button onclick="showPage('schemes')">देखें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">💰</div>
-        <h3>मंडी भाव</h3>
-        <p>फसलों के बाजार भाव की जानकारी।</p>
-        <button onclick="showPage('market')">देखें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🌱</div>
-        <h3>फसल सहायता</h3>
-        <p>फसल और खेती से संबंधित सवाल पूछें।</p>
-        <button onclick="showPage('crop')">सहायता लें</button>
-      </div>
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="card">
+      <h2>🌱 किसान सहायता केंद्र</h2>
+      <p>
+        Kisan Help में आपका स्वागत है।
+        यहाँ किसान अपना अकाउंट बना सकते हैं
+        और अपनी जानकारी सुरक्षित तरीके से देख सकते हैं।
+      </p>
+      <button onclick="showPage('register')">
+        नया अकाउंट बनाएँ
+      </button>
+      <button onclick="showPage('login')">
+        Login करें
+      </button>
     </div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="page">
-  <div class="container">
-    <h2 class="section-title">👨‍🌾 किसान Dashboard</h2>
 
     <div class="card">
-      <h3>स्वागत है किसान भाई!</h3>
-      <p>यहाँ से Kisan Help की सुविधाओं का इस्तेमाल करें।</p>
+      <h2>हमारी सुविधाएँ</h2>
+      <p>👨‍🌾 किसान Registration और Login</p>
+      <p>🪪 Farmer ID</p>
+      <p>👤 किसान Profile</p>
+      <p>🔐 Password सुरक्षा</p>
     </div>
+  </section>
 
-    <br>
-
-    <div class="grid">
-      <div class="card">
-        <div class="emoji">👨‍🌾</div>
-        <h3>किसान Registration</h3>
-        <button onclick="showPage('register')">खोलें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🌦️</div>
-        <h3>मौसम</h3>
-        <button onclick="showPage('weather')">खोलें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🏛️</div>
-        <h3>योजनाएँ</h3>
-        <button onclick="showPage('schemes')">खोलें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">💰</div>
-        <h3>मंडी भाव</h3>
-        <button onclick="showPage('market')">खोलें</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REGISTRATION -->
-<section id="register" class="page">
-  <div class="container">
-    <div class="form-box">
+  <!-- REGISTER -->
+  <section id="register" class="page hidden">
+    <div class="card">
       <h2>👨‍🌾 किसान Registration</h2>
 
-      <form id="farmerForm">
-        <label>पूरा नाम</label>
-        <input id="name" type="text" placeholder="अपना नाम लिखें" required>
+      <form id="registerForm">
+
+        <label>किसान का नाम</label>
+        <input
+          type="text"
+          id="regName"
+          placeholder="अपना नाम लिखें"
+          required
+          maxlength="100"
+        >
 
         <label>राज्य</label>
-        <select id="state" required>
-          <option value="">राज्य चुनें</option>
-          <option>Jharkhand</option>
-          <option>Bihar</option>
-          <option>Uttar Pradesh</option>
-          <option>West Bengal</option>
-          <option>Odisha</option>
-          <option>Madhya Pradesh</option>
-          <option>Rajasthan</option>
-          <option>Other</option>
-        </select>
+        <input
+          type="text"
+          id="regState"
+          placeholder="अपना राज्य लिखें"
+          required
+        >
 
         <label>जिला</label>
-        <input id="district" type="text" placeholder="जिले का नाम" required>
+        <input
+          type="text"
+          id="regDistrict"
+          placeholder="अपना जिला लिखें"
+          required
+        >
 
-        <button type="submit">Registration करें</button>
+        <label>Password</label>
+        <input
+          type="password"
+          id="regPassword"
+          placeholder="कम से कम 8 अक्षर"
+          required
+          minlength="8"
+          maxlength="128"
+        >
+
+        <button class="full" type="submit">
+          Register करें
+        </button>
+
       </form>
 
-      <div id="registerMessage"></div>
+      <div id="registerMessage" class="message hidden"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- WEATHER -->
-<section id="weather" class="page">
-  <div class="container">
-    <h2 class="section-title">🌦️ मौसम जानकारी</h2>
-
-    <div class="form-box">
-      <label>शहर या जिले का नाम</label>
-      <input id="weatherCity" placeholder="जैसे Ranchi">
-      <button onclick="getWeather()">मौसम देखें</button>
-      <div id="weatherResult"></div>
-    </div>
-
-    <div class="notice">
-      मौसम की जानकारी इंटरनेट और उपलब्ध मौसम सेवा पर निर्भर करेगी।
-    </div>
-  </div>
-</section>
-
-<!-- SCHEMES -->
-<section id="schemes" class="page">
-  <div class="container">
-    <h2 class="section-title">🏛️ सरकारी किसान योजनाएँ</h2>
-
-    <div class="grid">
-      <div class="card">
-        <div class="emoji">🌾</div>
-        <h3>PM-KISAN</h3>
-        <p>प्रधानमंत्री किसान सम्मान निधि योजना की आधिकारिक जानकारी।</p>
-        <button onclick="openLink('https://pmkisan.gov.in/')">Official Website</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🌱</div>
-        <h3>PM Fasal Bima Yojana</h3>
-        <p>फसल बीमा योजना की जानकारी।</p>
-        <button onclick="openLink('https://pmfby.gov.in/')">Official Website</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">🏦</div>
-        <h3>Kisan Credit Card</h3>
-        <p>किसान क्रेडिट कार्ड की जानकारी।</p>
-        <button onclick="openLink('https://www.myscheme.gov.in/')">योजनाएँ देखें</button>
-      </div>
-
-      <div class="card">
-        <div class="emoji">📚</div>
-        <h3>My Scheme</h3>
-        <p>अलग-अलग सरकारी योजनाओं की जानकारी खोजें।</p>
-        <button onclick="openLink('https://www.myscheme.gov.in/')">Official Website</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MARKET -->
-<section id="market" class="page">
-  <div class="container">
-    <h2 class="section-title">💰 मंडी भाव</h2>
-
-    <div class="notice">
-      वास्तविक मंडी भाव अभी Backend से जुड़े नहीं हैं।
-      यहाँ कोई नकली भाव नहीं दिखाया जाएगा।
-    </div>
-
+  <!-- LOGIN -->
+  <section id="login" class="page hidden">
     <div class="card">
-      <h3>Agmarknet – सरकारी मंडी जानकारी</h3>
-      <p>फसल और मंडी के बाजार भाव के लिए सरकारी पोर्टल देखें।</p>
-      <button onclick="openLink('https://agmarknet.gov.in/')">मंडी भाव देखें</button>
+      <h2>🔐 Farmer Login</h2>
+
+      <form id="loginForm">
+
+        <label>Farmer ID</label>
+        <input
+          type="number"
+          id="loginId"
+          placeholder="अपना Farmer ID लिखें"
+          required
+          min="1"
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="अपना Password लिखें"
+          required
+        >
+
+        <button class="full" type="submit">
+          Login करें
+        </button>
+
+      </form>
+
+      <div id="loginMessage" class="message hidden"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CROP HELP -->
-<section id="crop" class="page">
-  <div class="container">
-    <div class="form-box">
-      <h2>🌱 फसल सहायता</h2>
+  <!-- PROFILE -->
+  <section id="profile" class="page hidden">
+    <div class="card">
+      <h2>👤 किसान Profile</h2>
 
-      <label>फसल का नाम</label>
-      <input id="cropName" placeholder="जैसे धान, गेहूँ">
+      <div id="profileContent">
+        <p>अपनी Profile देखने के लिए पहले Login करें।</p>
+        <button onclick="showPage('login')">Login करें</button>
+      </div>
 
-      <label>समस्या बताएं</label>
-      <textarea id="cropProblem" rows="4" placeholder="फसल में क्या समस्या है?"></textarea>
+      <div id="profileMessage" class="message hidden"></div>
 
-      <button onclick="sendCropQuestion()">सवाल जमा करें</button>
-      <div id="cropMessage"></div>
+      <button
+        id="logoutButton"
+        class="full hidden"
+        onclick="logout()"
+      >
+        Logout करें
+      </button>
     </div>
-
-    <div class="notice">
-      यह सवाल जमा करने का Frontend है। विशेषज्ञ सहायता की सुविधा
-      अभी Backend से नहीं जुड़ी है।
-    </div>
-  </div>
-</section>
+  </section>
 
 </main>
 
 <footer>
-  <h2>🌾 Kisan Help</h2>
-  <p>किसानों के लिए डिजिटल सहायता प्लेटफॉर्म</p>
-  <p>किसान की सहायता, खेती का विकास।</p>
-  <p>© 2026 Kisan Help</p>
+  <p>© 2026 Kisan Help | किसान सहायता प्लेटफॉर्म</p>
 </footer>
 
 <script>
+
+// BACKEND CONNECTION
 const API_URL = "https://kisan-help-pguy.onrender.com";
 
-function showPage(pageId) {
+// PAGE CHANGE
+function showPage(pageName) {
   document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+    page.classList.add("hidden");
   });
 
-  const selected = document.getElementById(pageId);
+  document.getElementById(pageName).classList.remove("hidden");
 
-  if (selected) {
-    selected.classList.add("active");
-    window.scrollTo(0, 0);
+  if (pageName === "profile") {
+    loadProfile();
   }
 }
 
-function openLink(url) {
-  window.open(url, "_blank");
+// MESSAGE
+function showMessage(id, message) {
+  const box = document.getElementById(id);
+  box.textContent = message;
+  box.classList.remove("hidden");
 }
 
-// किसान Registration: मौजूदा Backend API से जुड़ा हुआ
-document.getElementById("farmerForm").addEventListener("submit", async function(event) {
+// REGISTER
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
-  const message = document.getElementById("registerMessage");
-  message.textContent = "जानकारी जमा हो रही है...";
+  const button = this.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Register हो रहा है...";
 
-  const farmer = {
-    name: document.getElementById("name").value.trim(),
-    state: document.getElementById("state").value,
-    district: document.getElementById("district").value.trim()
+  const data = {
+    name: document.getElementById("regName").value.trim(),
+    state: document.getElementById("regState").value.trim(),
+    district: document.getElementById("regDistrict").value.trim(),
+    password: document.getElementById("regPassword").value
   };
 
   try {
-    const response = await fetch(API_URL + "/farmers", {
+
+    const response = await fetch(API_URL + "/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(farmer)
+      body: JSON.stringify(data)
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || "Registration नहीं हो पाया।");
+      throw new Error(result.message || "Registration failed");
     }
 
-    message.textContent =
-      "✅ Registration सफल! किसान ID: " +
-      (result.id ?? result.farmer?.id ?? "सर्वर से प्राप्त");
+    showMessage(
+      "registerMessage",
+      "Registration सफल! आपकी Farmer ID है: " +
+      result.farmer.id +
+      "। इसे सुरक्षित रखें। अब Login करें।"
+    );
 
     this.reset();
 
-  } catch (error) {
-    message.textContent = "❌ " + error.message;
+    document.getElementById("loginId").value =
+      result.farmer.id;
+
+    setTimeout(() => {
+      showPage("login");
+      showMessage(
+        "loginMessage",
+        "आपकी Farmer ID भर दी गई है। अब Password डालकर Login करें।"
+      );
+    }, 2500);
+
+  } catch(error) {
+
+    showMessage("registerMessage", error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Register करें";
+
   }
+
 });
 
-// मौसम: Open-Meteo सेवा
-async function getWeather() {
-  const city = document.getElementById("weatherCity").value.trim();
-  const result = document.getElementById("weatherResult");
+// LOGIN
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
 
-  if (!city) {
-    result.textContent = "कृपया शहर या जिले का नाम लिखें।";
-    return;
-  }
+  event.preventDefault();
 
-  result.textContent = "मौसम की जानकारी खोज रहे हैं...";
+  const button = this.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Login हो रहा है...";
+
+  const data = {
+    farmerId: document.getElementById("loginId").value,
+    password: document.getElementById("loginPassword").value
+  };
 
   try {
-    const geoResponse = await fetch(
-      "https://geocoding-api.open-meteo.com/v1/search?name=" +
-      encodeURIComponent(city) + "&count=1&language=hi&format=json"
-    );
 
-    if (!geoResponse.ok) throw new Error("स्थान की जानकारी नहीं मिली।");
+    const response = await fetch(API_URL + "/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
 
-    const geo = await geoResponse.json();
+    const result = await response.json();
 
-    if (!geo.results || geo.results.length === 0) {
-      throw new Error("यह स्थान नहीं मिला।");
+    if (!response.ok) {
+      throw new Error(result.message || "Login failed");
     }
 
-    const place = geo.results[0];
+    sessionStorage.setItem("kisanToken", result.token);
 
-    const weatherResponse = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=" +
-      place.latitude + "&longitude=" + place.longitude +
-      "&current=temperature_2m,relative_humidity_2m,wind_speed_10m"
+    this.reset();
+
+    showMessage(
+      "loginMessage",
+      "Login सफल! स्वागत है " + result.farmer.name
     );
 
-    if (!weatherResponse.ok) throw new Error("मौसम सेवा उपलब्ध नहीं है।");
+    setTimeout(() => {
+      showPage("profile");
+    }, 1000);
 
-    const weather = await weatherResponse.json();
-    const now = weather.current;
+  } catch(error) {
 
-    result.innerHTML = `
-      <div class="card" style="margin-top:15px">
-        <h3>📍 ${place.name}</h3>
-        <h2>${now.temperature_2m} °C</h2>
-        <p>नमी: ${now.relative_humidity_2m}%</p>
-        <p>हवा की गति: ${now.wind_speed_10m} km/h</p>
-        <p>समय: ${now.time}</p>
-        <small>स्रोत: Open-Meteo</small>
-      </div>
-    `;
+    showMessage("loginMessage", error.message);
 
-  } catch (error) {
-    result.textContent = "❌ " + error.message;
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Login करें";
+
   }
-}
 
-function sendCropQuestion() {
-  const crop = document.getElementById("cropName").value.trim();
-  const problem = document.getElementById("cropProblem").value.trim();
-  const message = document.getElementById("cropMessage");
+});
 
-  if (!crop || !problem) {
-    message.textContent = "कृपया फसल और समस्या दोनों लिखें।";
+// LOAD PROFILE
+async function loadProfile() {
+
+  const token = sessionStorage.getItem("kisanToken");
+
+  const content = document.getElementById("profileContent");
+  const logoutButton = document.getElementById("logoutButton");
+
+  if (!token) {
+    content.innerHTML =
+      '<p>पहले Login करें।</p>' +
+      '<button onclick="showPage(\'login\')">Login करें</button>';
+    logoutButton.classList.add("hidden");
     return;
   }
 
-  message.textContent =
-    "आपका सवाल तैयार है। इसे सुरक्षित रूप से जमा करने के लिए Backend API अभी बनानी होगी।";
+  content.textContent = "Profile लोड हो रही है...";
+
+  try {
+
+    const response = await fetch(API_URL + "/me", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Profile नहीं मिली");
+    }
+
+    const farmer = result.farmer;
+
+    content.replaceChildren();
+
+    const details = [
+      ["Farmer ID", farmer.id],
+      ["नाम", farmer.name],
+      ["राज्य", farmer.state],
+      ["जिला", farmer.district]
+    ];
+
+    details.forEach(([label, value]) => {
+      const p = document.createElement("p");
+      p.textContent = label + ": " + (value || "-");
+      content.appendChild(p);
+    });
+
+    logoutButton.classList.remove("hidden");
+
+  } catch(error) {
+
+    sessionStorage.removeItem("kisanToken");
+
+    content.textContent = error.message;
+    logoutButton.classList.add("hidden");
+
+  }
+
 }
+
+// LOGOUT
+async function logout() {
+
+  const token = sessionStorage.getItem("kisanToken");
+
+  if (!token) {
+    showPage("login");
+    return;
+  }
+
+  try {
+
+    const response = await fetch(API_URL + "/logout", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Logout failed");
+    }
+
+    sessionStorage.removeItem("kisanToken");
+
+    document.getElementById("profileContent").textContent =
+      "आप Logout हो चुके हैं।";
+
+    document.getElementById("logoutButton").classList.add("hidden");
+
+    showPage("home");
+
+  } catch(error) {
+
+    showMessage("profileMessage", error.message);
+
+  }
+
+}
+
+// START
+showPage("home");
+
 </script>
 
 </body>
