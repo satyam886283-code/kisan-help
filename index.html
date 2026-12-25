@@ -7,183 +7,209 @@
 <title>Kisan Help - किसान सहायता</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f8f3;
+  color:#183326;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f8f3;
-  color: #183326;
+header{
+  background:#176b3a;
+  color:white;
+  padding:20px;
+  text-align:center;
 }
 
-header {
-  background: #176b3a;
-  color: white;
-  padding: 20px;
-  text-align: center;
+header h1{margin-bottom:7px}
+
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  background:white;
 }
 
-header h1 { margin-bottom: 7px; }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px;
-  background: white;
+button,.link-button{
+  background:#176b3a;
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:11px 16px;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  text-align:center;
 }
 
-button {
-  background: #176b3a;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
-  font-size: 15px;
-  cursor: pointer;
+button:hover,.link-button:hover{background:#10532c}
+button:disabled{opacity:.6}
+
+nav button{
+  background:#e5f3e9;
+  color:#176b3a;
 }
 
-button:hover { background: #10532c; }
-button:disabled { opacity: 0.6; }
-
-nav button {
-  background: #e5f3e9;
-  color: #176b3a;
+main{
+  max-width:750px;
+  margin:20px auto;
+  padding:15px;
 }
 
-main {
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 15px;
+.card{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px #00000012;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 8px #00000012;
+h2{color:#176b3a;margin-bottom:15px}
+p{line-height:1.6;margin-bottom:10px}
+
+input{
+  width:100%;
+  padding:13px;
+  margin:8px 0 14px;
+  border:1px solid #cbd9ce;
+  border-radius:8px;
+  font-size:16px;
 }
 
-h2 {
-  color: #176b3a;
-  margin-bottom: 15px;
+label{font-weight:bold}
+.full{width:100%}
+.hidden{display:none!important}
+
+.message{
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+  background:#edf5ee;
+  overflow-wrap:anywhere;
 }
 
-p {
-  line-height: 1.6;
-  margin-bottom: 10px;
+.welcome{
+  background:#176b3a;
+  color:white;
 }
 
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 14px;
-  border: 1px solid #cbd9ce;
-  border-radius: 8px;
-  font-size: 16px;
-  background: white;
+.welcome h2{color:white}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
 
-label { font-weight: bold; }
-
-.full { width: 100%; }
-
-.hidden { display: none !important; }
-
-.message {
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 8px;
-  background: #edf5ee;
-  overflow-wrap: anywhere;
+.feature{
+  background:#edf6ef;
+  padding:17px;
+  border-radius:12px;
+  border:1px solid #d8eadd;
 }
 
-.welcome {
-  background: #176b3a;
-  color: white;
+.feature h3{
+  color:#176b3a;
+  margin-bottom:8px;
 }
 
-.welcome h2 { color: white; }
+.feature p{font-size:14px}
 
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.info-row{
+  padding:12px 0;
+  border-bottom:1px solid #e4ece5;
 }
 
-.feature {
-  background: #edf6ef;
-  padding: 17px;
-  border-radius: 12px;
-  border: 1px solid #d8eadd;
+.weather-result{
+  margin-top:16px;
+  padding:15px;
+  background:#edf6ef;
+  border-radius:12px;
 }
 
-.feature h3 {
-  color: #176b3a;
-  margin-bottom: 8px;
+.weather-result h3{
+  color:#176b3a;
+  margin-bottom:12px;
 }
 
-.feature p { font-size: 14px; }
-
-.info-row {
-  padding: 12px 0;
-  border-bottom: 1px solid #e4ece5;
+.weather-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:12px;
 }
 
-.info-row:last-child { border-bottom: none; }
-
-.weather-result {
-  margin-top: 16px;
-  padding: 15px;
-  background: #edf6ef;
-  border-radius: 12px;
+.weather-stat{
+  background:white;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #d8eadd;
 }
 
-.weather-result h3 {
-  color: #176b3a;
-  margin-bottom: 12px;
+.weather-stat strong{
+  display:block;
+  color:#176b3a;
+  margin-bottom:7px;
 }
 
-.weather-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 12px;
+.weather-stat span{
+  font-size:19px;
+  font-weight:bold;
 }
 
-.weather-stat {
-  background: white;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #d8eadd;
+/* GOVERNMENT SCHEMES */
+
+.scheme-card{
+  background:#edf6ef;
+  border:1px solid #d8eadd;
+  padding:17px;
+  border-radius:12px;
+  margin-bottom:15px;
 }
 
-.weather-stat strong {
-  display: block;
-  color: #176b3a;
-  margin-bottom: 7px;
+.scheme-card h3{
+  color:#176b3a;
+  margin-bottom:10px;
+  font-size:19px;
 }
 
-.weather-stat span {
-  font-size: 19px;
-  font-weight: bold;
+.scheme-card p{margin-bottom:10px}
+
+.scheme-info{
+  background:white;
+  padding:12px;
+  border-radius:9px;
+  margin:12px 0;
+  line-height:1.6;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #58705f;
+.scheme-card .link-button{
+  width:100%;
+  margin-top:8px;
 }
 
-@media(max-width: 450px) {
-  .dashboard-grid,
-  .weather-grid {
-    grid-template-columns: 1fr;
+.notice{
+  background:#fff6df;
+  border:1px solid #ead59a;
+  padding:13px;
+  border-radius:10px;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#58705f;
+}
+
+@media(max-width:450px){
+  .dashboard-grid,.weather-grid{
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -211,6 +237,7 @@ footer {
 
   <div class="card">
     <h2>🌱 किसान सहायता केंद्र</h2>
+
     <p>
       Kisan Help में आपका स्वागत है।
       यहाँ किसान अपना अकाउंट बना सकते हैं
@@ -227,6 +254,8 @@ footer {
     <p>🪪 Farmer ID</p>
     <p>👤 किसान Profile</p>
     <p>📊 Farmer Dashboard</p>
+    <p>🌦️ Live मौसम</p>
+    <p>🏛️ सरकारी योजनाएँ</p>
     <p>🔐 Password सुरक्षा</p>
   </div>
 
@@ -300,6 +329,7 @@ footer {
     <p>यहाँ से अपनी किसान सेवाएँ देख सकते हैं।</p>
   </div>
 
+  <!-- FARMER INFORMATION -->
   <div class="card">
     <h2>👨‍🌾 आपकी जानकारी</h2>
 
@@ -312,40 +342,139 @@ footer {
     </button>
   </div>
 
-  <!-- LIVE WEATHER SERVICE -->
+  <!-- WEATHER -->
   <div class="card">
     <h2>🌦️ Live मौसम सेवा</h2>
 
-    <p>अपने जिले का नाम लिखकर मौसम की ताजा जानकारी देखें।</p>
+    <p>अपने जिले का मौसम देखें।</p>
 
     <label for="weatherCity">जिला या शहर</label>
-    <input
-      type="text"
-      id="weatherCity"
-      placeholder="जैसे Buxar, Patna, Gaya"
-    >
+    <input type="text" id="weatherCity"
+      placeholder="जैसे Buxar, Patna, Gaya">
 
-    <button
-      class="full"
-      id="weatherButton"
-      onclick="loadWeather()"
-    >
+    <button class="full" id="weatherButton"
+      onclick="loadWeather()">
       🌤️ मौसम देखें
     </button>
 
-    <div id="weatherResult" class="hidden"></div>
+    <div id="weatherResult" class="weather-result hidden"></div>
   </div>
 
+  <!-- GOVERNMENT SCHEMES -->
+  <div class="card" id="governmentSchemes">
+
+    <h2>🏛️ सरकारी योजनाएँ</h2>
+
+    <p>
+      किसानों के लिए केंद्र सरकार की महत्वपूर्ण योजनाओं
+      की जानकारी यहाँ देखें।
+    </p>
+
+    <!-- PM KISAN -->
+    <div class="scheme-card">
+
+      <h3>🌾 1. प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)</h3>
+
+      <p>
+        इस योजना के तहत पात्र किसान परिवारों को
+        सालाना ₹6,000 की आर्थिक सहायता दी जाती है।
+      </p>
+
+      <div class="scheme-info">
+        <strong>मुख्य जानकारी:</strong>
+        <p>• सालाना सहायता: ₹6,000</p>
+        <p>• तीन बराबर किस्तों में भुगतान</p>
+        <p>• पैसा सीधे बैंक खाते में भेजा जाता है।</p>
+        <p>• पात्रता और अपात्रता की शर्तें लागू हैं।</p>
+      </div>
+
+      <a class="link-button"
+        href="https://pmkisan.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer">
+        PM-KISAN आधिकारिक वेबसाइट खोलें
+      </a>
+
+    </div>
+
+    <!-- KCC -->
+    <div class="scheme-card">
+
+      <h3>💳 2. किसान क्रेडिट कार्ड (KCC)</h3>
+
+      <p>
+        किसान क्रेडिट कार्ड किसानों को खेती और
+        कृषि से जुड़ी जरूरतों के लिए बैंक ऋण सुविधा
+        उपलब्ध कराने की योजना है।
+      </p>
+
+      <div class="scheme-info">
+        <strong>मुख्य जानकारी:</strong>
+        <p>• खेती के लिए ऋण सुविधा।</p>
+        <p>• कृषि से जुड़ी जरूरतों में सहायता।</p>
+        <p>• बैंक के नियम और पात्रता लागू होती है।</p>
+        <p>• ब्याज और ऋण की शर्तें बैंक से जाँचें।</p>
+      </div>
+
+      <a class="link-button"
+        href="https://web.umang.gov.in/landing/scheme/detail/kisan-credit-card_kcc.html"
+        target="_blank"
+        rel="noopener noreferrer">
+        KCC योजना की जानकारी देखें
+      </a>
+
+    </div>
+
+    <!-- FASAL BIMA -->
+    <div class="scheme-card">
+
+      <h3>🌱 3. प्रधानमंत्री फसल बीमा योजना</h3>
+
+      <p>
+        यह योजना अधिसूचित फसलों के लिए निर्धारित
+        शर्तों के अनुसार फसल बीमा सुरक्षा प्रदान करती है।
+      </p>
+
+      <div class="scheme-info">
+        <strong>मुख्य जानकारी:</strong>
+        <p>• फसल बीमा की जानकारी।</p>
+        <p>• बीमा प्रीमियम कैलकुलेटर।</p>
+        <p>• आवेदन और पॉलिसी की स्थिति।</p>
+        <p>• फसल नुकसान की सूचना और सहायता।</p>
+        <p>• फसल, क्षेत्र और समय के अनुसार नियम लागू होते हैं।</p>
+      </div>
+
+      <a class="link-button"
+        href="https://pmfby.gov.in/"
+        target="_blank"
+        rel="noopener noreferrer">
+        फसल बीमा आधिकारिक वेबसाइट खोलें
+      </a>
+
+      <div class="notice">
+        <strong>हेल्पलाइन:</strong> 14447
+        <p>फसल बीमा से संबंधित सहायता के लिए आधिकारिक पोर्टल देखें।</p>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>⚠️ जरूरी सूचना</strong>
+      <p>
+        Kisan Help केवल योजनाओं की जानकारी देता है।
+        आवेदन, पात्रता, किस्त और अंतिम नियमों की पुष्टि
+        संबंधित सरकारी वेबसाइट से करें।
+        किसी अनजान व्यक्ति को OTP, Password या बैंक जानकारी न दें।
+      </p>
+    </div>
+
+  </div>
+
+  <!-- OTHER SERVICES -->
   <div class="card">
     <h2>🌱 अन्य किसान सेवाएँ</h2>
 
     <div class="dashboard-grid">
-
-      <div class="feature">
-        <h3>🏛️ सरकारी योजनाएँ</h3>
-        <p>किसानों के लिए सरकारी योजनाएँ।</p>
-        <span>जल्द उपलब्ध होगा</span>
-      </div>
 
       <div class="feature">
         <h3>📈 मंडी भाव</h3>
@@ -413,13 +542,8 @@ function showPage(pageName) {
 
   document.getElementById(pageName).classList.remove("hidden");
 
-  if (pageName === "profile") {
-    loadProfile();
-  }
-
-  if (pageName === "dashboard") {
-    loadDashboard();
-  }
+  if (pageName === "profile") loadProfile();
+  if (pageName === "dashboard") loadDashboard();
 }
 
 // MESSAGE
@@ -434,9 +558,7 @@ async function getFarmerData() {
 
   const token = sessionStorage.getItem("kisanToken");
 
-  if (!token) {
-    throw new Error("पहले Login करें।");
-  }
+  if (!token) throw new Error("पहले Login करें।");
 
   const response = await fetch(API_URL + "/me", {
     headers: {
@@ -460,7 +582,6 @@ document.getElementById("registerForm")
   event.preventDefault();
 
   const button = this.querySelector("button[type='submit']");
-
   button.disabled = true;
   button.textContent = "Register हो रहा है...";
 
@@ -475,9 +596,7 @@ document.getElementById("registerForm")
 
     const response = await fetch(API_URL + "/register", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify(data)
     });
 
@@ -490,8 +609,7 @@ document.getElementById("registerForm")
     showMessage(
       "registerMessage",
       "Registration सफल! आपकी Farmer ID है: " +
-      result.farmer.id +
-      "। इसे सुरक्षित रखें। अब Login करें।"
+      result.farmer.id + "। इसे सुरक्षित रखें।"
     );
 
     this.reset();
@@ -501,12 +619,10 @@ document.getElementById("registerForm")
 
     setTimeout(() => {
       showPage("login");
-
       showMessage(
         "loginMessage",
-        "आपकी Farmer ID भर दी गई है। अब Password डालकर Login करें।"
+        "Farmer ID भर दी गई है। अब Password डालकर Login करें।"
       );
-
     }, 2500);
 
   } catch(error) {
@@ -526,7 +642,6 @@ document.getElementById("loginForm")
   event.preventDefault();
 
   const button = this.querySelector("button[type='submit']");
-
   button.disabled = true;
   button.textContent = "Login हो रहा है...";
 
@@ -539,9 +654,7 @@ document.getElementById("loginForm")
 
     const response = await fetch(API_URL + "/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify(data)
     });
 
@@ -580,7 +693,6 @@ async function loadDashboard() {
 
     welcome.textContent = "स्वागत है, " + farmer.name + " जी!";
 
-    // किसान के जिले को मौसम बॉक्स में अपने आप भरना
     document.getElementById("weatherCity").value =
       farmer.district || "";
 
@@ -628,33 +740,33 @@ async function loadDashboard() {
 function getWeatherDescription(code) {
 
   const descriptions = {
-    0: "☀️ साफ आसमान",
-    1: "🌤️ अधिकतर साफ",
-    2: "⛅ आंशिक बादल",
-    3: "☁️ बादल",
-    45: "🌫️ कोहरा",
-    48: "🌫️ घना कोहरा",
-    51: "🌦️ हल्की बूंदाबांदी",
-    53: "🌦️ बूंदाबांदी",
-    55: "🌧️ तेज बूंदाबांदी",
-    61: "🌧️ हल्की बारिश",
-    63: "🌧️ बारिश",
-    65: "🌧️ तेज बारिश",
-    71: "🌨️ हल्की बर्फबारी",
-    73: "🌨️ बर्फबारी",
-    75: "❄️ तेज बर्फबारी",
-    80: "🌦️ बारिश की बौछार",
-    81: "🌧️ तेज बौछार",
-    82: "⛈️ बहुत तेज बौछार",
-    95: "⛈️ गरज-चमक के साथ तूफान",
-    96: "⛈️ ओलों के साथ तूफान",
-    99: "⛈️ तेज तूफान और ओले"
+    0:"☀️ साफ आसमान",
+    1:"🌤️ अधिकतर साफ",
+    2:"⛅ आंशिक बादल",
+    3:"☁️ बादल",
+    45:"🌫️ कोहरा",
+    48:"🌫️ घना कोहरा",
+    51:"🌦️ हल्की बूंदाबांदी",
+    53:"🌦️ बूंदाबांदी",
+    55:"🌧️ तेज बूंदाबांदी",
+    61:"🌧️ हल्की बारिश",
+    63:"🌧️ बारिश",
+    65:"🌧️ तेज बारिश",
+    71:"🌨️ हल्की बर्फबारी",
+    73:"🌨️ बर्फबारी",
+    75:"❄️ तेज बर्फबारी",
+    80:"🌦️ बारिश की बौछार",
+    81:"🌧️ तेज बौछार",
+    82:"⛈️ बहुत तेज बौछार",
+    95:"⛈️ गरज-चमक के साथ तूफान",
+    96:"⛈️ ओलों के साथ तूफान",
+    99:"⛈️ तेज तूफान और ओले"
   };
 
   return descriptions[code] || "मौसम की जानकारी उपलब्ध";
 }
 
-// LIVE WEATHER FUNCTION
+// LIVE WEATHER
 async function loadWeather() {
 
   const cityInput = document.getElementById("weatherCity");
@@ -677,7 +789,6 @@ async function loadWeather() {
 
   try {
 
-    // STEP 1: शहर का Latitude और Longitude पता करना
     const geoURL =
       "https://geocoding-api.open-meteo.com/v1/search?name=" +
       encodeURIComponent(city) +
@@ -692,14 +803,13 @@ async function loadWeather() {
     const geoData = await geoResponse.json();
 
     if (!geoData.results || geoData.results.length === 0) {
-      throw new Error("यह जिला या शहर नहीं मिला। नाम जाँचकर दोबारा लिखें।");
+      throw new Error("यह जिला या शहर नहीं मिला।");
     }
 
     const place = geoData.results.find(
       item => item.country_code === "IN"
     ) || geoData.results[0];
 
-    // STEP 2: मौसम की जानकारी प्राप्त करना
     const weatherURL =
       "https://api.open-meteo.com/v1/forecast?" +
       "latitude=" + place.latitude +
@@ -723,7 +833,6 @@ async function loadWeather() {
       throw new Error("मौसम की जानकारी उपलब्ध नहीं है।");
     }
 
-    // STEP 3: स्क्रीन पर मौसम दिखाना
     resultBox.replaceChildren();
 
     const heading = document.createElement("h3");
@@ -766,7 +875,6 @@ async function loadWeather() {
 
       stat.appendChild(title);
       stat.appendChild(number);
-
       grid.appendChild(stat);
     });
 
@@ -781,13 +889,13 @@ async function loadWeather() {
 
   } catch(error) {
 
-    resultBox.textContent = "मौसम जानकारी नहीं मिली: " + error.message;
+    resultBox.textContent =
+      "मौसम जानकारी नहीं मिली: " + error.message;
 
   } finally {
 
     button.disabled = false;
     button.textContent = "🌤️ मौसम देखें";
-
   }
 
 }
@@ -795,95 +903,4 @@ async function loadWeather() {
 // LOAD PROFILE
 async function loadProfile() {
 
-  const content = document.getElementById("profileContent");
-  const logoutButton = document.getElementById("logoutButton");
-
-  content.textContent = "Profile लोड हो रही है...";
-
-  try {
-
-    const farmer = await getFarmerData();
-
-    content.replaceChildren();
-
-    const details = [
-      ["Farmer ID", farmer.id],
-      ["नाम", farmer.name],
-      ["राज्य", farmer.state],
-      ["जिला", farmer.district]
-    ];
-
-    details.forEach(([label, value]) => {
-
-      const p = document.createElement("p");
-      p.textContent = label + ": " + (value || "-");
-
-      content.appendChild(p);
-    });
-
-    logoutButton.classList.remove("hidden");
-
-  } catch(error) {
-
-    sessionStorage.removeItem("kisanToken");
-
-    content.textContent = error.message;
-
-    const button = document.createElement("button");
-    button.textContent = "Login करें";
-    button.onclick = () => showPage("login");
-
-    content.appendChild(button);
-    logoutButton.classList.add("hidden");
-  }
-
-}
-
-// LOGOUT
-async function logout() {
-
-  const token = sessionStorage.getItem("kisanToken");
-
-  if (!token) {
-    showPage("login");
-    return;
-  }
-
-  try {
-
-    const response = await fetch(API_URL + "/logout", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + token
-      }
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Logout failed");
-    }
-
-    sessionStorage.removeItem("kisanToken");
-
-    document.getElementById("profileContent").textContent =
-      "आप Logout हो चुके हैं।";
-
-    document.getElementById("logoutButton").classList.add("hidden");
-
-    showPage("home");
-
-  } catch(error) {
-
-    showMessage("profileMessage", error.message);
-  }
-
-}
-
-// START
-showPage("home");
-
-</script>
-
-</body>
-</html>
+  const content =
