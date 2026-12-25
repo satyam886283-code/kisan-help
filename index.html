@@ -26,9 +26,7 @@ header {
   text-align: center;
 }
 
-header h1 {
-  margin-bottom: 7px;
-}
+header h1 { margin-bottom: 7px; }
 
 nav {
   display: flex;
@@ -49,13 +47,8 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #10532c;
-}
-
-button:disabled {
-  opacity: 0.6;
-}
+button:hover { background: #10532c; }
+button:disabled { opacity: 0.6; }
 
 nav button {
   background: #e5f3e9;
@@ -96,17 +89,11 @@ input, select {
   background: white;
 }
 
-label {
-  font-weight: bold;
-}
+label { font-weight: bold; }
 
-.full {
-  width: 100%;
-}
+.full { width: 100%; }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .message {
   padding: 12px;
@@ -121,9 +108,7 @@ label {
   color: white;
 }
 
-.welcome h2 {
-  color: white;
-}
+.welcome h2 { color: white; }
 
 .dashboard-grid {
   display: grid;
@@ -143,17 +128,50 @@ label {
   margin-bottom: 8px;
 }
 
-.feature p {
-  font-size: 14px;
-}
+.feature p { font-size: 14px; }
 
 .info-row {
   padding: 12px 0;
   border-bottom: 1px solid #e4ece5;
 }
 
-.info-row:last-child {
-  border-bottom: none;
+.info-row:last-child { border-bottom: none; }
+
+.weather-result {
+  margin-top: 16px;
+  padding: 15px;
+  background: #edf6ef;
+  border-radius: 12px;
+}
+
+.weather-result h3 {
+  color: #176b3a;
+  margin-bottom: 12px;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.weather-stat {
+  background: white;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #d8eadd;
+}
+
+.weather-stat strong {
+  display: block;
+  color: #176b3a;
+  margin-bottom: 7px;
+}
+
+.weather-stat span {
+  font-size: 19px;
+  font-weight: bold;
 }
 
 footer {
@@ -163,7 +181,8 @@ footer {
 }
 
 @media(max-width: 450px) {
-  .dashboard-grid {
+  .dashboard-grid,
+  .weather-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -192,20 +211,14 @@ footer {
 
   <div class="card">
     <h2>🌱 किसान सहायता केंद्र</h2>
-
     <p>
       Kisan Help में आपका स्वागत है।
       यहाँ किसान अपना अकाउंट बना सकते हैं
       और अपनी जानकारी सुरक्षित तरीके से देख सकते हैं।
     </p>
 
-    <button onclick="showPage('register')">
-      नया अकाउंट बनाएँ
-    </button>
-
-    <button onclick="showPage('login')">
-      Login करें
-    </button>
+    <button onclick="showPage('register')">नया अकाउंट बनाएँ</button>
+    <button onclick="showPage('login')">Login करें</button>
   </div>
 
   <div class="card">
@@ -228,44 +241,24 @@ footer {
     <form id="registerForm">
 
       <label>किसान का नाम</label>
-      <input
-        type="text"
-        id="regName"
+      <input type="text" id="regName"
         placeholder="अपना नाम लिखें"
-        required
-        maxlength="100"
-      >
+        required maxlength="100">
 
       <label>राज्य</label>
-      <input
-        type="text"
-        id="regState"
-        placeholder="अपना राज्य लिखें"
-        required
-      >
+      <input type="text" id="regState"
+        placeholder="अपना राज्य लिखें" required>
 
       <label>जिला</label>
-      <input
-        type="text"
-        id="regDistrict"
-        placeholder="अपना जिला लिखें"
-        required
-      >
+      <input type="text" id="regDistrict"
+        placeholder="अपना जिला लिखें" required>
 
       <label>Password</label>
-      <input
-        type="password"
-        id="regPassword"
+      <input type="password" id="regPassword"
         placeholder="कम से कम 8 अक्षर"
-        required
-        minlength="8"
-        maxlength="128"
-      >
+        required minlength="8" maxlength="128">
 
-      <button class="full" type="submit">
-        Register करें
-      </button>
-
+      <button class="full" type="submit">Register करें</button>
     </form>
 
     <div id="registerMessage" class="message hidden"></div>
@@ -282,26 +275,15 @@ footer {
     <form id="loginForm">
 
       <label>Farmer ID</label>
-      <input
-        type="number"
-        id="loginId"
+      <input type="number" id="loginId"
         placeholder="अपना Farmer ID लिखें"
-        required
-        min="1"
-      >
+        required min="1">
 
       <label>Password</label>
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="अपना Password लिखें"
-        required
-      >
+      <input type="password" id="loginPassword"
+        placeholder="अपना Password लिखें" required>
 
-      <button class="full" type="submit">
-        Login करें
-      </button>
-
+      <button class="full" type="submit">Login करें</button>
     </form>
 
     <div id="loginMessage" class="message hidden"></div>
@@ -330,16 +312,34 @@ footer {
     </button>
   </div>
 
+  <!-- LIVE WEATHER SERVICE -->
   <div class="card">
-    <h2>🌱 किसान सेवाएँ</h2>
+    <h2>🌦️ Live मौसम सेवा</h2>
+
+    <p>अपने जिले का नाम लिखकर मौसम की ताजा जानकारी देखें।</p>
+
+    <label for="weatherCity">जिला या शहर</label>
+    <input
+      type="text"
+      id="weatherCity"
+      placeholder="जैसे Buxar, Patna, Gaya"
+    >
+
+    <button
+      class="full"
+      id="weatherButton"
+      onclick="loadWeather()"
+    >
+      🌤️ मौसम देखें
+    </button>
+
+    <div id="weatherResult" class="hidden"></div>
+  </div>
+
+  <div class="card">
+    <h2>🌱 अन्य किसान सेवाएँ</h2>
 
     <div class="dashboard-grid">
-
-      <div class="feature">
-        <h3>🌦️ मौसम</h3>
-        <p>अपने क्षेत्र के मौसम की जानकारी।</p>
-        <span>जल्द उपलब्ध होगा</span>
-      </div>
 
       <div class="feature">
         <h3>🏛️ सरकारी योजनाएँ</h3>
@@ -384,11 +384,9 @@ footer {
 
     <div id="profileMessage" class="message hidden"></div>
 
-    <button
-      id="logoutButton"
+    <button id="logoutButton"
       class="full hidden"
-      onclick="logout()"
-    >
+      onclick="logout()">
       Logout करें
     </button>
   </div>
@@ -426,11 +424,9 @@ function showPage(pageName) {
 
 // MESSAGE
 function showMessage(id, message) {
-
   const box = document.getElementById(id);
   box.textContent = message;
   box.classList.remove("hidden");
-
 }
 
 // GET FARMER DATA
@@ -455,7 +451,6 @@ async function getFarmerData() {
   }
 
   return result.farmer;
-
 }
 
 // REGISTER
@@ -515,14 +510,11 @@ document.getElementById("registerForm")
     }, 2500);
 
   } catch(error) {
-
     showMessage("registerMessage", error.message);
 
   } finally {
-
     button.disabled = false;
     button.textContent = "Register करें";
-
   }
 
 });
@@ -562,18 +554,14 @@ document.getElementById("loginForm")
     sessionStorage.setItem("kisanToken", result.token);
 
     this.reset();
-
     showPage("dashboard");
 
   } catch(error) {
-
     showMessage("loginMessage", error.message);
 
   } finally {
-
     button.disabled = false;
     button.textContent = "Login करें";
-
   }
 
 });
@@ -591,6 +579,10 @@ async function loadDashboard() {
     const farmer = await getFarmerData();
 
     welcome.textContent = "स्वागत है, " + farmer.name + " जी!";
+
+    // किसान के जिले को मौसम बॉक्स में अपने आप भरना
+    document.getElementById("weatherCity").value =
+      farmer.district || "";
 
     info.replaceChildren();
 
@@ -614,7 +606,6 @@ async function loadDashboard() {
 
       div.appendChild(strong);
       div.appendChild(span);
-
       info.appendChild(div);
 
     });
@@ -622,7 +613,6 @@ async function loadDashboard() {
   } catch(error) {
 
     info.textContent = error.message;
-
     sessionStorage.removeItem("kisanToken");
 
     const button = document.createElement("button");
@@ -630,6 +620,173 @@ async function loadDashboard() {
     button.onclick = () => showPage("login");
 
     info.appendChild(button);
+  }
+
+}
+
+// WEATHER DESCRIPTION
+function getWeatherDescription(code) {
+
+  const descriptions = {
+    0: "☀️ साफ आसमान",
+    1: "🌤️ अधिकतर साफ",
+    2: "⛅ आंशिक बादल",
+    3: "☁️ बादल",
+    45: "🌫️ कोहरा",
+    48: "🌫️ घना कोहरा",
+    51: "🌦️ हल्की बूंदाबांदी",
+    53: "🌦️ बूंदाबांदी",
+    55: "🌧️ तेज बूंदाबांदी",
+    61: "🌧️ हल्की बारिश",
+    63: "🌧️ बारिश",
+    65: "🌧️ तेज बारिश",
+    71: "🌨️ हल्की बर्फबारी",
+    73: "🌨️ बर्फबारी",
+    75: "❄️ तेज बर्फबारी",
+    80: "🌦️ बारिश की बौछार",
+    81: "🌧️ तेज बौछार",
+    82: "⛈️ बहुत तेज बौछार",
+    95: "⛈️ गरज-चमक के साथ तूफान",
+    96: "⛈️ ओलों के साथ तूफान",
+    99: "⛈️ तेज तूफान और ओले"
+  };
+
+  return descriptions[code] || "मौसम की जानकारी उपलब्ध";
+}
+
+// LIVE WEATHER FUNCTION
+async function loadWeather() {
+
+  const cityInput = document.getElementById("weatherCity");
+  const resultBox = document.getElementById("weatherResult");
+  const button = document.getElementById("weatherButton");
+
+  const city = cityInput.value.trim();
+
+  if (!city) {
+    resultBox.textContent = "कृपया अपने जिले या शहर का नाम लिखें।";
+    resultBox.classList.remove("hidden");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "मौसम लोड हो रहा है...";
+
+  resultBox.classList.remove("hidden");
+  resultBox.textContent = "🌦️ मौसम की जानकारी प्राप्त की जा रही है...";
+
+  try {
+
+    // STEP 1: शहर का Latitude और Longitude पता करना
+    const geoURL =
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) +
+      "&count=10&language=hi&format=json&countryCode=IN";
+
+    const geoResponse = await fetch(geoURL);
+
+    if (!geoResponse.ok) {
+      throw new Error("शहर की जानकारी प्राप्त नहीं हुई।");
+    }
+
+    const geoData = await geoResponse.json();
+
+    if (!geoData.results || geoData.results.length === 0) {
+      throw new Error("यह जिला या शहर नहीं मिला। नाम जाँचकर दोबारा लिखें।");
+    }
+
+    const place = geoData.results.find(
+      item => item.country_code === "IN"
+    ) || geoData.results[0];
+
+    // STEP 2: मौसम की जानकारी प्राप्त करना
+    const weatherURL =
+      "https://api.open-meteo.com/v1/forecast?" +
+      "latitude=" + place.latitude +
+      "&longitude=" + place.longitude +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=auto&forecast_days=1";
+
+    const weatherResponse = await fetch(weatherURL);
+
+    if (!weatherResponse.ok) {
+      throw new Error("मौसम सर्वर से जानकारी नहीं मिली।");
+    }
+
+    const weatherData = await weatherResponse.json();
+
+    const current = weatherData.current;
+    const daily = weatherData.daily;
+
+    if (!current || !daily) {
+      throw new Error("मौसम की जानकारी उपलब्ध नहीं है।");
+    }
+
+    // STEP 3: स्क्रीन पर मौसम दिखाना
+    resultBox.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "🌍 " + place.name +
+      (place.admin1 ? ", " + place.admin1 : "");
+
+    resultBox.appendChild(heading);
+
+    const condition = document.createElement("p");
+    condition.textContent =
+      getWeatherDescription(current.weather_code);
+
+    resultBox.appendChild(condition);
+
+    const grid = document.createElement("div");
+    grid.className = "weather-grid";
+
+    const stats = [
+      ["🌡️ अभी का तापमान", current.temperature_2m + " °C"],
+      ["🌡️ महसूस होने वाला तापमान", current.apparent_temperature + " °C"],
+      ["⬇️ न्यूनतम तापमान", daily.temperature_2m_min[0] + " °C"],
+      ["⬆️ अधिकतम तापमान", daily.temperature_2m_max[0] + " °C"],
+      ["🌧️ बारिश की संभावना", daily.precipitation_probability_max[0] + "%"],
+      ["💧 नमी", current.relative_humidity_2m + "%"],
+      ["💨 हवा की गति", current.wind_speed_10m + " km/h"],
+      ["🌧️ अभी वर्षा", current.precipitation + " mm"]
+    ];
+
+    stats.forEach(([label, value]) => {
+
+      const stat = document.createElement("div");
+      stat.className = "weather-stat";
+
+      const title = document.createElement("strong");
+      title.textContent = label;
+
+      const number = document.createElement("span");
+      number.textContent = value;
+
+      stat.appendChild(title);
+      stat.appendChild(number);
+
+      grid.appendChild(stat);
+    });
+
+    resultBox.appendChild(grid);
+
+    const note = document.createElement("p");
+    note.textContent =
+      "जानकारी Open-Meteo मौसम सेवा से प्राप्त हुई है।";
+    note.style.marginTop = "14px";
+
+    resultBox.appendChild(note);
+
+  } catch(error) {
+
+    resultBox.textContent = "मौसम जानकारी नहीं मिली: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "🌤️ मौसम देखें";
 
   }
 
@@ -662,7 +819,6 @@ async function loadProfile() {
       p.textContent = label + ": " + (value || "-");
 
       content.appendChild(p);
-
     });
 
     logoutButton.classList.remove("hidden");
@@ -678,9 +834,7 @@ async function loadProfile() {
     button.onclick = () => showPage("login");
 
     content.appendChild(button);
-
     logoutButton.classList.add("hidden");
-
   }
 
 }
@@ -722,7 +876,6 @@ async function logout() {
   } catch(error) {
 
     showMessage("profileMessage", error.message);
-
   }
 
 }
