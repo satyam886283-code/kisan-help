@@ -899,8 +899,86 @@ async function loadWeather() {
   }
 
 }
-
 // LOAD PROFILE
 async function loadProfile() {
 
-  const content =
+  const content = document.getElementById("profileContent");
+  const logoutButton = document.getElementById("logoutButton");
+
+  try {
+    const farmer = await getFarmerData();
+
+    content.replaceChildren();
+
+    const details = [
+      ["Farmer ID", farmer.id],
+      ["किसान का नाम", farmer.name],
+      ["राज्य", farmer.state],
+      ["जिला", farmer.district]
+    ];
+
+    details.forEach(([label, value]) => {
+      const div = document.createElement("div");
+      div.className = "info-row";
+
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+
+      const span = document.createElement("span");
+      span.textContent = value || "-";
+
+      div.appendChild(strong);
+      div.appendChild(span);
+      content.appendChild(div);
+    });
+
+    logoutButton.classList.remove("hidden");
+
+  } catch(error) {
+
+    content.replaceChildren();
+
+    const p = document.createElement("p");
+    p.textContent = error.message;
+    content.appendChild(p);
+
+    const button = document.createElement("button");
+    button.textContent = "Login करें";
+    button.onclick = () => showPage("login");
+    content.appendChild(button);
+
+    logoutButton.classList.add("hidden");
+  }
+}
+
+// LOGOUT
+async function logout() {
+
+  const token = sessionStorage.getItem("kisanToken");
+
+  if (token) {
+    try {
+      await fetch(API_URL + "/logout", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+    } catch(error) {
+      console.log("Logout request failed");
+    }
+  }
+
+  sessionStorage.removeItem("kisanToken");
+
+  document.getElementById("profileContent").textContent =
+    "आप Logout हो चुके हैं।";
+
+  document.getElementById("logoutButton").classList.add("hidden");
+
+  showPage("home");
+}
+
+</script>
+</body>
+</html>
