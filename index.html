@@ -471,6 +471,71 @@ footer{
   </div>
 
   <!-- OTHER SERVICES -->
+  <!-- CROP DOCTOR -->
+<div class="card" id="cropDoctor">
+
+  <h2>🌿 Crop Doctor – फसल डॉक्टर</h2>
+
+  <p>
+    अपनी फसल की फोटो और समस्या चुनें।
+    Crop Doctor आपको शुरुआती जानकारी देगा।
+  </p>
+
+  <label>1. फसल की फोटो चुनें</label>
+  <input
+    type="file"
+    id="cropPhoto"
+    accept="image/*"
+    capture="environment"
+    onchange="previewCropPhoto()"
+  >
+
+  <img
+    id="cropPreview"
+    class="hidden"
+    alt="फसल की फोटो"
+    style="width:100%;max-height:250px;object-fit:contain;border-radius:10px;margin:10px 0;"
+  >
+
+  <label>2. अपनी फसल चुनें</label>
+  <select id="cropName"
+    style="width:100%;padding:13px;margin:8px 0 14px;border-radius:8px;border:1px solid #cbd9ce;font-size:16px;">
+
+    <option value="">फसल चुनें</option>
+    <option value="धान">धान</option>
+    <option value="गेहूँ">गेहूँ</option>
+    <option value="मक्का">मक्का</option>
+    <option value="आलू">आलू</option>
+    <option value="टमाटर">टमाटर</option>
+    <option value="प्याज">प्याज</option>
+    <option value="दलहन">दलहन</option>
+    <option value="अन्य">अन्य</option>
+
+  </select>
+
+  <label>3. फसल में क्या समस्या है?</label>
+
+  <select id="cropProblem"
+    style="width:100%;padding:13px;margin:8px 0 14px;border-radius:8px;border:1px solid #cbd9ce;font-size:16px;">
+
+    <option value="">समस्या चुनें</option>
+    <option value="yellow">पत्तियाँ पीली हो रही हैं</option>
+    <option value="spots">पत्तियों पर धब्बे हैं</option>
+    <option value="dry">पत्तियाँ सूख रही हैं</option>
+    <option value="holes">पत्तियों में छेद हैं</option>
+    <option value="growth">फसल की बढ़त रुक गई है</option>
+    <option value="other">अन्य समस्या</option>
+
+  </select>
+
+  <button class="full" onclick="analyzeCrop()">
+    🔍 समस्या की जानकारी देखें
+  </button>
+
+  <div id="cropResult" class="message hidden"></div>
+
+</div>
+  
   <div class="card">
     <h2>🌱 अन्य किसान सेवाएँ</h2>
 
