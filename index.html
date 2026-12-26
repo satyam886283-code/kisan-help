@@ -1152,6 +1152,85 @@ function analyzeCrop() {
 
   result.classList.remove("hidden");
 }
+  
+// GEMINI AI CROP DOCTOR
+
+async function analyzeCrop() {
+  const crop = document.getElementById("cropName").value;
+  const problem = document.getElementById("cropProblem").value;
+  const result = document.getElementById("cropResult");
+  const button = document.querySelector("#cropDoctor button");
+
+  const problemNames = {
+    yellow: "पत्तियाँ पीली हो रही हैं",
+    spots: "पत्तियों पर धब्बे हैं",
+    dry: "पत्तियाँ सूख रही हैं",
+    holes: "पत्तियों में छेद हैं",
+    growth: "फसल की बढ़त रुक गई है",
+    other: "अन्य समस्या"
+  };
+
+  if (!crop || !problem) {
+    alert("कृपया फसल और समस्या चुनें।");
+    return;
+  }
+
+  const token = sessionStorage.getItem("kisanToken");
+
+  if (!token) {
+    alert("पहले Login करें।");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "AI जानकारी तैयार कर रहा है...";
+
+  result.textContent = "कृपया प्रतीक्षा करें...";
+  result.classList.remove("hidden");
+
+  try {
+    const response = await fetch(
+      "https://kisan-help-pguy.onrender.com/crop-doctor",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          crop: crop,
+          problem: problemNames[problem]
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "AI सेवा उपलब्ध नहीं है।");
+    }
+
+    result.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "🌿 Gemini AI Crop Expert";
+
+    const answer = document.createElement("p");
+    answer.textContent = data.answer;
+
+    const notice = document.createElement("p");
+    notice.textContent = "⚠️ " + data.notice;
+
+    result.append(heading, answer, notice);
+
+  } catch (error) {
+    result.textContent = "समस्या: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "🔍 समस्या की जानकारी देखें";
+  }
+}
+
 </script>
 </body>
 </html>
