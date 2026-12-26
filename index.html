@@ -1048,7 +1048,110 @@ async function logout() {
 
   showPage("home");
 }
+// CROP DOCTOR
 
+function previewCropPhoto() {
+
+  const file = document.getElementById("cropPhoto").files[0];
+  const preview = document.getElementById("cropPreview");
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("कृपया फोटो चुनें।");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("फोटो 5 MB से छोटी चुनें।");
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+}
+
+function analyzeCrop() {
+
+  const crop = document.getElementById("cropName").value;
+  const problem = document.getElementById("cropProblem").value;
+  const result = document.getElementById("cropResult");
+
+  if (!crop || !problem) {
+    alert("कृपया फसल और समस्या दोनों चुनें।");
+    return;
+  }
+
+  const advice = {
+
+    yellow: {
+      title: "पत्तियाँ पीली होने की समस्या",
+      detail: "पीलापन पानी की अधिकता या कमी, पोषक तत्वों की कमी अथवा रोग के कारण हो सकता है।",
+      action: "खेत में पानी की स्थिति देखें और मिट्टी की जाँच करवाएँ।"
+    },
+
+    spots: {
+      title: "पत्तियों पर धब्बे",
+      detail: "धब्बे फफूंद, बैक्टीरिया या अन्य कारणों से हो सकते हैं।",
+      action: "प्रभावित पौधों की फोटो लें और कृषि विशेषज्ञ से जाँच करवाएँ।"
+    },
+
+    dry: {
+      title: "पत्तियाँ सूखने की समस्या",
+      detail: "पानी की कमी, जड़ों की समस्या या रोग इसके संभावित कारण हो सकते हैं।",
+      action: "मिट्टी की नमी और सिंचाई की स्थिति जाँचें।"
+    },
+
+    holes: {
+      title: "पत्तियों में छेद",
+      detail: "कीटों के खाने या अन्य नुकसान के कारण पत्तियों में छेद हो सकते हैं।",
+      action: "पत्तियों के दोनों तरफ कीटों और उनके अंडों की जाँच करें।"
+    },
+
+    growth: {
+      title: "फसल की बढ़त रुकना",
+      detail: "पोषक तत्वों की कमी, मिट्टी की समस्या, पानी या जड़ों से जुड़ी परेशानी हो सकती है।",
+      action: "मिट्टी की जाँच और कृषि विशेषज्ञ की सलाह लें।"
+    },
+
+    other: {
+      title: "अन्य फसल समस्या",
+      detail: "समस्या का कारण जानने के लिए अधिक जानकारी जरूरी है।",
+      action: "फसल की साफ फोटो लेकर नजदीकी कृषि विशेषज्ञ से संपर्क करें।"
+    }
+
+  };
+
+  const selected = advice[problem];
+
+  result.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = "🌿 " + selected.title;
+
+  const cropInfo = document.createElement("p");
+  cropInfo.textContent = "फसल: " + crop;
+
+  const detail = document.createElement("p");
+  detail.textContent = "संभावित कारण: " + selected.detail;
+
+  const action = document.createElement("p");
+  action.textContent = "सुझाव: " + selected.action;
+
+  const warning = document.createElement("p");
+  warning.textContent =
+    "⚠️ यह शुरुआती जानकारी है, पक्की बीमारी की पहचान नहीं। विशेषज्ञ की पुष्टि के बिना कीटनाशक या दवा का इस्तेमाल न करें।";
+
+  result.append(
+    heading,
+    cropInfo,
+    detail,
+    action,
+    warning
+  );
+
+  result.classList.remove("hidden");
+}
 </script>
 </body>
 </html>
