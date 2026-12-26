@@ -11,7 +11,7 @@ const app = express();
 const scrypt = promisify(crypto.scrypt);
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "20kb" }));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -23,9 +23,7 @@ const pool = new Pool({
 // Password security
 async function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");
-
   const derivedKey = await scrypt(password, salt, 64);
-
   return salt + ":" + derivedKey.toString("hex");
 }
 
@@ -36,7 +34,6 @@ async function verifyPassword(password, storedHash) {
 
   const salt = parts[0];
   const originalHash = Buffer.from(parts[1], "hex");
-
   const derivedKey = await scrypt(password, salt, 64);
 
   return (
@@ -63,7 +60,6 @@ async function createTables() {
     )
   `);
 
-  // Existing farmers table migration
   await pool.query(`
     ALTER TABLE farmers
     ADD COLUMN IF NOT EXISTS password_hash TEXT
@@ -111,7 +107,7 @@ app.get("/db-test", async (req, res) => {
   }
 });
 
-// NEW: Register with password
+// Register
 app.post("/register", async (req, res) => {
   try {
     const { name, state, district, password } = req.body;
@@ -181,11 +177,10 @@ app.post("/register", async (req, res) => {
   }
 });
 
-// NEW: Login
+// Login
 app.post("/login", async (req, res) => {
   try {
     const { farmerId, password } = req.body;
-
     const id = Number(farmerId);
 
     if (
@@ -201,8 +196,7 @@ app.post("/login", async (req, res) => {
 
     const result = await pool.query(
       `SELECT id, name, state, district, password_hash
-       FROM farmers
-       WHERE id = $1`,
+       FROM farmers WHERE id = $1`,
       [id]
     );
 
@@ -310,13 +304,146 @@ async function authenticate(req, res, next) {
   }
 }
 
-// NEW: My profile
+// AI CROP DOCTOR
+app.post("/crop-doctor", authenticate, async (req, res) => {
+  try {
+    const apiKey = process.env.GEMINI_API_KEY;
+
+    if (!apiKey) {
+      return res.status(503).json({
+        success: false,
+        message: "AI service is not configured"
+      });
+    }
+
+    const { crop, problem, details } = req.body;
+
+    if (
+      typeof crop !== "string" ||
+      !crop.trim() ||
+      crop.length > 60 ||
+      typeof problem !== "string" ||
+      !problem.trim() ||
+      problem.length > 200
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid crop and problem are required"
+      });
+    }
+
+    if (
+      details !== undefined &&
+      (typeof details !== "string" || details.length > 1000)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Details must be under 1000 characters"
+      });
+    }
+
+    const prompt = `
+आप Kisan Help के AI Crop Expert हैं।
+
+किसान की जानकारी:
+फसल: ${crop.trim()}
+समस्या: ${problem.trim()}
+अतिरिक्त जानकारी: ${details ? details.trim() : "नहीं दी गई"}
+
+कृपया आसान हिंदी में जवाब दें।
+
+जवाब में बताएं:
+1. समस्या के संभावित कारण।
+2. किसान अभी कौन सी सुरक्षित जाँच कर सकता है।
+3. आगे क्या सावधानी रखनी चाहिए।
+4. कब कृषि विशेषज्ञ या KVK से संपर्क करना चाहिए।
+
+महत्वपूर्ण नियम:
+- बीमारी की पक्की पहचान का दावा न करें।
+- बिना पर्याप्त जानकारी के अनुमान को तथ्य न बताएं।
+- किसी कीटनाशक या दवा की खुराक न बताएं।
+- विशेषज्ञ की सलाह के बिना रसायन इस्तेमाल करने को न कहें।
+- जवाब सरल, स्पष्ट और उपयोगी रखें।
+`;
+
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: "आप एक सावधान कृषि जानकारी सहायक हैं। जवाब हिंदी में दें।"
+            }]
+          },
+          contents: [{
+            parts: [{
+              text: prompt
+            }]
+          }],
+          generationConfig: {
+            maxOutputTokens: 700,
+            temperature: 0.4
+          }
+        }),
+        signal: AbortSignal.timeout(25000)
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error(
+        "Gemini API error:",
+        response.status,
+        data.error?.message || "Unknown error"
+      );
+
+      return res.status(502).json({
+        success: false,
+        message: "AI service could not answer. Please try again later."
+      });
+    }
+
+    const answer = data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("\n")
+      .trim();
+
+    if (!answer) {
+      return res.status(502).json({
+        success: false,
+        message: "AI did not return an answer"
+      });
+    }
+
+    res.json({
+      success: true,
+      crop: crop.trim(),
+      answer,
+      notice: "यह शुरुआती जानकारी है। सही पहचान के लिए कृषि विशेषज्ञ से सलाह लें।"
+    });
+
+  } catch (error) {
+    console.error("Crop Doctor error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Crop Doctor is temporarily unavailable"
+    });
+  }
+});
+
+// My profile
 app.get("/me", authenticate, async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT id, name, state, district, created_at
-       FROM farmers
-       WHERE id = $1`,
+       FROM farmers WHERE id = $1`,
       [req.farmerId]
     );
 
@@ -342,7 +469,7 @@ app.get("/me", authenticate, async (req, res) => {
   }
 });
 
-// NEW: Logout
+// Logout
 app.post("/logout", authenticate, async (req, res) => {
   try {
     await pool.query(
@@ -366,7 +493,7 @@ app.post("/logout", authenticate, async (req, res) => {
   }
 });
 
-// OLD: Add Farmer API (kept for old test form)
+// Old Add Farmer API
 app.post("/farmers", async (req, res) => {
   try {
     const { name, state, district } = req.body;
@@ -409,13 +536,12 @@ app.post("/farmers", async (req, res) => {
   }
 });
 
-// Get All Farmers (existing API)
+// Get All Farmers
 app.get("/farmers", async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT id, name, state, district, created_at
-       FROM farmers
-       ORDER BY id DESC`
+       FROM farmers ORDER BY id DESC`
     );
 
     res.json({
@@ -434,7 +560,7 @@ app.get("/farmers", async (req, res) => {
   }
 });
 
-// Get Farmer By ID (existing API)
+// Get Farmer By ID
 app.get("/farmers/:id", async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -448,8 +574,7 @@ app.get("/farmers/:id", async (req, res) => {
 
     const result = await pool.query(
       `SELECT id, name, state, district, created_at
-       FROM farmers
-       WHERE id = $1`,
+       FROM farmers WHERE id = $1`,
       [id]
     );
 
